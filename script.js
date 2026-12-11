@@ -513,10 +513,10 @@
     },
     wake: {
       name: "Wake by CJVFX",
-      ver: "0.14",
+      ver: "0.15",
       tag: "Wake up at your stop — sleep on the ride, never past it.",
       ico: "apps/wake.png",
-      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/wake-v0.14/Wake.apk",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/wake-v0.15/Wake.apk",
       repo: "https://github.com/ceejvfx/wake",
       video: "apps/ads/wake-ad.mp4",
       about: "Wake by CJVFX wakes you up at your stop. Save your stop once — from your current GPS location, a pin dropped on the map, or search by name — start a trip, and sleep. The app watches GPS quietly in the background, rarely while you are far and more often as you get close to save battery, and fires a full-screen wake alert over your lock screen inside your wake radius. The trip map shows C2 standing on the road at your stop with a flag, a real road route with turn-by-turn guidance, a heading-up navigation view like Google Maps (floating window included), and offline maps you can download per place. Perfect for jeepney, bus, and train rides.",
