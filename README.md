@@ -2,13 +2,13 @@
 
 My personal portfolio website: a single-page, dark-themed site presenting who I am, my skills, my projects (with download buttons for my Android apps), my work experience, and how to contact me — including a downloadable copy of my CV.
 
-**Live site:** https://portfolio-cjd.netlify.app/ (mirror: https://ceejvfx.github.io/)
+**Live site:** https://portfolio-cjd.netlify.app/
 
 ## Features
 
 - Hero section with an animated hanging ID badge and photo presentation
 - About, Skills (grouped as Proficient / Familiar), Projects, Experience, and Contact sections
-- Download buttons for my Android apps (CJ Hub, Wake by CJVFX, Dupe by CJVFX, Hatch by CJVFX, Pack by CJVFX, K-Task ZJ, Gx Galaxy), served from my public GitHub releases
+- Download buttons for my Android apps (CJ Hub, Wake/Dupe/Hatch/Pack by CJVFX, K-Task ZJ, Gx Galaxy), served from my public GitHub releases
 - CV download (PDF, in the `resume/` folder)
 - SEO basics: meta tags, Open Graph, Person structured data (JSON-LD), `sitemap.xml`, and `robots.txt` — the site is verified in Google Search Console and indexed by Google
 - Fully responsive, phone-first layout
@@ -16,7 +16,7 @@ My personal portfolio website: a single-page, dark-themed site presenting who I 
 ## Tech Stack
 
 - HTML, CSS, JavaScript (no framework, no build step)
-- Hosted on Netlify, mirrored on GitHub Pages
+- Hosted on Netlify
 
 ## How to View / Run Locally
 
@@ -33,7 +33,6 @@ No build step is needed — it is a plain static site.
 - `index.html` — the page
 - `style.css` — all styling
 - `script.js` — interactions and animations
-- `apps/` — app icons, banners, screenshots, and ad videos
 - `formalphoto/` — hero photos (WebP with PNG fallback)
 - `resume/` — CV in PDF format
 - `manifest.json`, `sitemap.xml`, `robots.txt` — PWA/SEO support files
