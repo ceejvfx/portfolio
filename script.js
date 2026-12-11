@@ -362,3 +362,333 @@
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); }
   });
 })();
+
+
+(function(){
+  var APPS = {
+    hub: {
+      name: "CJ Hub",
+      ver: "0.12",
+      tag: "All of CJVFX's apps in one place.",
+      ico: "apps/cjhub.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/hub-v0.12/CJHub.apk",
+      repo: "https://github.com/ceejvfx/cjhub",
+      video: "apps/ads/hub-ad.mp4",
+      shots: ["apps/shots/hub-1.png", "apps/shots/hub-2.png", "apps/shots/hub-3.png", "apps/shots/hub-4.png"],
+      about: "CJ Hub is the front door for all of CJVFX's apps. It lists every app he has made, explains what each one is for in simple words, shows a step-by-step guide for each, and keeps them up to date — when a newer version of an app comes out, the Hub shows you what is new and offers the update.",
+      why: [
+        "One small app to install, and every CJVFX app is inside: what it does, why you need it, and how to use it.",
+        "Updates in one place: the Hub checks for newer versions and shows the What's new notes before you download.",
+        "New apps appear in the Hub automatically — no need to hunt for links."
+      ],
+      how: [
+        "Open CJ Hub and browse the app list.",
+        "Tap an app to read what it is for and how to use it.",
+        "Tap Install to download the app, or Open if you already have it.",
+        "When an update is ready, the app shows an Update found card — tap Download and install, or Skip for now."
+      ]
+    },
+    hatch: {
+      name: "Hatch by CJVFX",
+      ver: "0.6",
+      tag: "Open big ZIP files, even with almost no free space.",
+      ico: "apps/hatch.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/hatch-v0.6/Hatch.apk",
+      repo: "https://github.com/ceejvfx/hatch",
+      video: "apps/ads/hatch-ad.mp4",
+      shots: ["apps/shots/hatch-1.png", "apps/shots/hatch-2.png"],
+      about: "Hatch by CJVFX opens ZIP files on phones that are almost out of space. A normal extractor needs room for the ZIP and for everything inside it, all at the same time. Hatch works the other way: as each file comes out and is checked, the ZIP itself gets smaller, so the space is freed while it works. When it is done, the ZIP is used up and all of its files are on your phone.",
+      why: [
+        "A 60 GB game ZIP no longer needs 120 GB free. Only the largest single file inside needs room.",
+        "Made for phones with small storage: the app itself is tiny, and it keeps working in the background with a progress notification.",
+        "Safe by design: every file is checked as it comes out. If a file is damaged, the app stops and keeps the rest of the ZIP safe.",
+        "It can also save files straight into a game's folder on newer Android, using root or Shizuku."
+      ],
+      how: [
+        "Open Hatch. If you want to browse your folders inside the app, tap Allow on the file-access screen — or skip it and use the normal file picker.",
+        "Tap Choose a ZIP File and pick the ZIP you want to open.",
+        "Look at the list of what is inside, and at the line that says how much free space you need. It is only as big as the largest file inside.",
+        "Choose where the files should go, then tap Start.",
+        "You can leave the app while it works. The progress stays in the notification and in the small bar at the bottom of the app.",
+        "When it is done, tap Open Folder on the Done screen to see your files.",
+        "One thing to know: while it opens, the ZIP itself slowly shrinks and is used up — that is how it saves space. If you want to keep the ZIP, turn on Keep my ZIP before you start."
+      ]
+    },
+    pack: {
+      name: "Pack by CJVFX",
+      ver: "0.6",
+      tag: "Pack a game's files into one shareable file — no re-downloading.",
+      ico: "apps/pack.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/pack-v0.6/Pack.apk",
+      repo: "https://github.com/ceejvfx/pack",
+      video: "apps/ads/pack-ad.mp4",
+      shots: ["apps/shots/pack-1.png", "apps/shots/pack-2.png", "apps/shots/pack-3.png", "apps/shots/pack-4.png", "apps/shots/pack-5.png", "apps/shots/pack-6.png"],
+      about: "Pack by CJVFX takes a game's files — the big folders inside Android/data and Android/obb — and squeezes them into one pack file. You can share that pack with a friend or keep it as your own backup. On the other phone, Pack puts the files back in the right folders and checks every single one, so nobody has to download the whole game again.",
+      why: [
+        "Game data can be many gigabytes. Downloading it again is slow and eats mobile data.",
+        "Every file in a pack is checked with a fingerprint (SHA-256), so a broken or half-downloaded pack is caught before it touches your game.",
+        "Newer Android hides the game folders from normal apps. Pack can reach them with root or Shizuku, and shows you a step-by-step guide inside the app.",
+        "Before it restores over your current files, it can back them up first — and if a pack was made for a different version of the game, it warns you."
+      ],
+      how: [
+        "Open Pack and tap Pack.",
+        "Choose how the app may reach the game folders: Root if your phone is rooted, Shizuku if you use the Shizuku app, or Folder grant. A short guide inside the app walks you through the one you pick.",
+        "Pick the game from the list. Only apps that really have data or obb files are shown.",
+        "Choose what to pack: the OBB files, the Data files, or both. Give the pack a name, choose where to save it, then tap Pack. The app checks every file when it is done.",
+        "Share the pack file, or keep it as your backup.",
+        "To put the files back, open the Restore tab and pick the pack. If the pack was made for a different version of the game, the app warns you first — read it before you tap Restore anyway.",
+        "For files that are already there, choose Replace or Skip — or Replace all and let it finish on its own."
+      ]
+    },
+    ktask: {
+      name: "K-Task ZJ",
+      ver: "0.7",
+      tag: "Put background apps to sleep and keep your phone fast.",
+      ico: "apps/ktaskzj-icon.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/ktaskzj-v0.7/KTaskZJ.apk",
+      repo: "https://github.com/ceejvfx/ktaskzj",
+      video: "apps/ads/ktask-ad.mp4",
+      shots: ["apps/shots/ktaskzj-1.png", "apps/shots/ktaskzj-2.png", "apps/shots/ktaskzj-3.png"],
+      about: "K-Task ZJ puts the apps you pick to sleep: tap Hibernate, and they stop completely — no background work, no battery drain — until you open them again. Every app carries a plain label — Recommended, No need to hibernate, or Hibernated — so you can see at a glance which apps are worth sleeping. It works three ways: with Root, with Shizuku, or with No root at all, where it taps Force stop on each app's own settings page for you, one app at a time.",
+      why: [
+        "Apps that keep running in the background drain your battery and eat your memory. Sleeping them stops all of that until you open them again.",
+        "No root needed: on a normal phone, K-Task ZJ opens each app's settings page and taps Force stop for you, one app at a time — the way Greenify's non-root mode works. Root and Shizuku work too, and are faster.",
+        "Honest labels for every app — Recommended, No need to hibernate, or Hibernated — read from what your phone itself reports, never guessed. With Root or Shizuku it also shows how much memory each running app is using.",
+        "A Safe list keeps the apps you choose — your launcher, clock and messaging apps — from ever being put to sleep by accident."
+      ],
+      how: [
+        "Open K-Task ZJ and pick the way in: Root if your phone is rooted, Shizuku if you use the Shizuku app, or No root. The app guides you through the one you pick.",
+        "Look at the Apps tab. Apps labelled Recommended are the ones worth sleeping; apps labelled Hibernated are already asleep.",
+        "Tap the switch on each app you want to sleep — or tap Select all — then tap Hibernate in the bar at the bottom.",
+        "In No root mode, your screen flips through the apps' settings pages by itself. Please do not touch the phone until it finishes.",
+        "To wake an app, just open it like normal. A slept app stays asleep until you do.",
+        "Long-press an app to mark it Safe so it is never slept, or to Kill it — Kill also removes it from Recents on Root and Shizuku."
+      ]
+    },
+    gx: {
+      name: "Gx Galaxy",
+      ver: "0.13",
+      tag: "Your own game space — boost, an in-game bar, and a console lobby. In development — free to try.",
+      ico: "apps/gxgalaxy.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/gxgalaxy-v0.13/GxGalaxy.apk",
+      repo: "https://github.com/ceejvfx/gxgalaxy",
+      video: "apps/ads/gx-ad.mp4",
+      about: "In development — early build, free to try. Gx Galaxy is my own game space. It gives your games a console-style lobby with cover art and live gauges, boosts a game before it opens, and follows you into the game with a floating bar of tools: a crosshair, FPS results, screen filters, recording, screenshots, mini tools and a mini companion. It works three ways — no root, Shizuku, or root — and every feature is honestly labelled for the way you use. Because it is still in development, some parts are rough, and some features need Shizuku or root.",
+      why: [
+        "A real game space of your own: a landscape console lobby, a launch sequence that shows each boost step as it happens, and a result line with the memory that was really cleared.",
+        "Tools while you play: an in-game bar and panels with a crosshair, FPS results with 1% and 5% lows, a Hunt Mode lens, recording and screenshots, and a mini companion who greets you by name.",
+        "Honest on every phone: no root, Shizuku and root each unlock what they truly can, and anything the platform cannot do is labelled as such — never faked.",
+        "Your career in one page: playtime charts, achievements and a notes field for every game, all stored only on your phone."
+      ],
+      how: [
+        "Open Gx Galaxy and finish the short setup: your player name, the way in (no root, Shizuku, or root), and the permissions — each one says what it is for.",
+        "Add your games in the Games tab, or pick from the games the app finds on your phone.",
+        "In the Lobby, pick a game and tap BOOST & PLAY. The launch sequence shows each step as it really happens.",
+        "In the game, open the bar from the floating icon or your edge swipe: the crosshair, chips, tools and panels are all there.",
+        "After playing, check the Results and Career pages for your FPS, playtime and achievements."
+      ]
+    },
+    dupe: {
+      name: "Dupe by CJVFX",
+      ver: "0.10",
+      tag: "Find exact copies of the same file and remove the extras safely.",
+      ico: "apps/dupe.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/dupe-v0.10/Dupe.apk",
+      repo: "https://github.com/ceejvfx/dupe",
+      video: "apps/ads/dupe-ad.mp4",
+      about: "Dupe by CJVFX finds copies of the same file on your phone — even when one is called \"1. Example.mp3\" and the other \"Example.mp3\" — and removes the extra copies safely. Only exact copies count: the size and the contents must be identical, whatever the files are called, so different songs that share a name are never marked. A Clean names tab also removes track numbers and copy marks from many file names at once, with a preview before anything changes.",
+      why: [
+        "Copies pile up quietly: the same song downloaded twice, photos saved again and again. Dupe finds them by their contents, not their names, so \"1. Example.mp3\" and \"Example.mp3\" are caught as copies.",
+        "Safe by design: only files with identical size and identical contents are marked. Different songs that share a name are different files and are never touched, and one copy in every group always stays.",
+        "No root needed: Normal mode scans your music, photos, videos and downloads on any phone, and removed files go to the system trash first on Android 11 and up. Shizuku and Root modes can reach more of the storage — there, removal is permanent, and the app says so plainly.",
+        "Clean names fixes messy downloads in bulk: track numbers and copy marks are stripped with a preview and per-file checkboxes, and anything that would collide is skipped, never overwritten."
+      ],
+      how: [
+        "Open Dupe and choose the way in: Normal if your phone is not rooted, Shizuku if you use the Shizuku app, or Root if your phone is rooted. Normal mode is enough for most phones.",
+        "Tap Scan. The app looks through your music, photos, videos and downloads — and any folder you pick. You can leave the app while it works; the progress stays in the notification.",
+        "Look at the groups it finds. Each group is copies of exactly the same file, and one copy is suggested to keep — usually the one with the cleanest name.",
+        "Check the copies marked for removal, then tap Remove. One copy in every group always stays. In Normal mode on Android 11 and up, removed files go to the system trash first; in Shizuku and Root modes removal is permanent, so review carefully.",
+        "To tidy file names, open the Clean names tab: it previews old name to new name (\"27. You Don't Know Me.mp3\" becomes \"You Don't Know Me.mp3\"), you tick the ones you want, and collisions are skipped and flagged — nothing is ever overwritten."
+      ]
+    },
+    wake: {
+      name: "Wake by CJVFX",
+      ver: "0.9",
+      tag: "Wake up at your stop — sleep on the ride, never past it.",
+      ico: "apps/wake.png",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/wake-v0.9/Wake.apk",
+      repo: "https://github.com/ceejvfx/wake",
+      video: "apps/ads/wake-ad.mp4",
+      about: "Wake by CJVFX wakes you up at your stop. Save your stop once — from your current GPS location, a pin dropped on the map, or search by name — start a trip, and sleep. The app watches GPS quietly in the background, rarely while you are far and more often as you get close to save battery, and fires a full-screen wake alert over your lock screen inside your wake radius. The trip map shows C2 standing on the road at your stop with a flag, a real road route with turn-by-turn guidance, and offline maps you can download per place. Perfect for jeepney, bus, and train rides.",
+      why: [
+        "Never sleep past your stop again: save it once, start a trip, and the full-screen alarm wakes you inside your chosen radius — vibration, sound, or both, even your own wake sound.",
+        "See the whole ride: the trip map (and a full-screen tappable map) shows C2 standing on the road at your stop with a flag, live distance, speed and ETA, and a real road route with turn-by-turn banner, steps and optional voice guidance. Honest note: the route is a driving-profile guide, so a jeepney or bus may take a slightly different road.",
+        "Works offline where it matters: the wake alarm needs no internet once a place is saved, you can download offline maps around each place, and offline trips reuse the cached route for that stop — labelled cached, never faked.",
+        "Rescue and convenience: if you pass your stop and keep moving away, a stronger missed-stop alarm tells you to get off at the next safe stop; a Quick Settings tile and an opt-in auto-start watch start trips fast; and you can share a one-time trip snapshot with distance and ETA."
+      ],
+      how: [
+        "Save your stop: add a place from your current GPS location, drop a pin on the map, or search for it by name. Pick your wake radius — 500 m is a good default.",
+        "Start a trip to that place before you ride, or use the Quick Settings tile for a one-tap trip to your last place.",
+        "Sleep. Wake checks your GPS in the background — rarely while you are far away, more often as you get close, to save battery. The trip map follows the real road route when online, with a turn-by-turn banner and steps.",
+        "Inside your wake radius, the full-screen alert fires over your lock screen. Tap I'm awake, or snooze for 2 more minutes if your stop is still a little further.",
+        "Optional, in Settings: choose Vibration only, Sound only, or Both; pick your own wake sound; download offline maps around a place or a whole Philippine region; choose your GPS update interval (Auto or 1/3/5/10/30 seconds); or turn on the auto-start watch so trips start by themselves when you seem to be riding."
+      ]
+    }
+  };
+  var modal = document.getElementById('appModal');
+  if(!modal) return;
+  var box = modal.querySelector('.box');
+  var ico = document.getElementById('amIco');
+  var nameEl = document.getElementById('amName');
+  var tagEl = document.getElementById('amTag');
+  var aboutEl = document.getElementById('amAbout');
+  var whyEl = document.getElementById('amWhy');
+  var howEl = document.getElementById('amHow');
+  var dlEl = document.getElementById('amDl');
+  var repoEl = document.getElementById('amRepo');
+  var mainImg = document.getElementById('amMain');
+  var thumbsEl = document.getElementById('amThumbs');
+  var galleryEl = modal.querySelector('.am-gallery');
+  var bodyEl = modal.querySelector('.am-body');
+  var insideEl = document.getElementById('amInside');
+  var insideList = document.getElementById('amInsideList');
+  var backBtn = document.getElementById('amBack');
+  var videoWrap = document.getElementById('amVideoWrap');
+  var videoEl = document.getElementById('amVideo');
+  function stopVideo(){
+    if(!videoEl) return;
+    try{ videoEl.pause(); }catch(e){}
+    videoEl.removeAttribute('src');
+    videoEl.removeAttribute('poster');
+    videoEl.load();
+  }
+  function fillList(ul, items){
+    ul.innerHTML = '';
+    items.forEach(function(t){
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  function showApp(key){
+    var d = APPS[key];
+    if(!d) return;
+    stopVideo();
+    if(d.video){
+      videoEl.src = d.video;
+      videoEl.poster = (d.shots && d.shots.length) ? d.shots[0] : d.ico;
+      videoEl.load();
+      videoWrap.hidden = false;
+    } else {
+      videoWrap.hidden = true;
+    }
+    ico.src = d.ico;
+    ico.alt = d.name + ' icon';
+    nameEl.textContent = d.name;
+    tagEl.textContent = d.tag + (d.ver ? ' · v' + d.ver : '');
+    aboutEl.textContent = d.about;
+    fillList(whyEl, d.why);
+    fillList(howEl, d.how);
+    dlEl.href = d.dl;
+    dlEl.textContent = 'Download APK' + (d.ver ? ' · v' + d.ver : '');
+    if(repoEl){ repoEl.href = d.repo || '#'; repoEl.hidden = !d.repo; }
+    var isHub = (key === 'hub');
+    insideEl.hidden = !isHub;
+    backBtn.hidden = isHub;
+    galleryEl.hidden = !(d.shots && d.shots.length);
+    bodyEl.classList.toggle('nogal', galleryEl.hidden);
+    thumbsEl.innerHTML = '';
+    (d.shots || []).forEach(function(s, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', d.name + ' screenshot ' + (i + 1));
+      var im = document.createElement('img');
+      im.src = s;
+      im.alt = '';
+      b.appendChild(im);
+      if(i === 0) b.classList.add('on');
+      b.addEventListener('click', function(){
+        mainImg.src = s;
+        mainImg.alt = d.name + ' screenshot ' + (i + 1);
+        var all = thumbsEl.querySelectorAll('button');
+        for(var k = 0; k < all.length; k++) all[k].classList.remove('on');
+        b.classList.add('on');
+      });
+      thumbsEl.appendChild(b);
+    });
+    if(d.shots && d.shots.length){
+      mainImg.src = d.shots[0];
+      mainImg.alt = d.name + ' screenshot 1';
+    } else {
+      mainImg.removeAttribute('src');
+      mainImg.alt = '';
+    }
+    box.scrollTop = 0;
+  }
+  function openApp(key){
+    if(!APPS[key]) return;
+    showApp(key);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('locked');
+    document.getElementById('appModalX').focus();
+  }
+  Object.keys(APPS).forEach(function(key){
+    if(key === 'hub') return;
+    var d = APPS[key];
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'am-row';
+    row.setAttribute('aria-label', d.name + ' — see details');
+    var im = document.createElement('img');
+    im.src = d.ico;
+    im.alt = '';
+    im.className = 'am-row-ico';
+    var tx = document.createElement('span');
+    tx.className = 'am-row-tx';
+    var nm = document.createElement('span');
+    nm.className = 'am-row-name';
+    nm.textContent = d.name + (d.ver ? ' · v' + d.ver : '');
+    var tg = document.createElement('span');
+    tg.className = 'am-row-tag';
+    tg.textContent = d.tag;
+    tx.appendChild(nm);
+    tx.appendChild(tg);
+    var ch = document.createElement('span');
+    ch.className = 'am-row-ch';
+    ch.setAttribute('aria-hidden', 'true');
+    ch.textContent = '›';
+    row.appendChild(im);
+    row.appendChild(tx);
+    row.appendChild(ch);
+    row.addEventListener('click', function(){ showApp(key); });
+    insideList.appendChild(row);
+  });
+  backBtn.addEventListener('click', function(){ showApp('hub'); });
+  function closeApp(){
+    stopVideo();
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('locked');
+  }
+  var cards = document.querySelectorAll('.app-card[data-app]');
+  for(var c = 0; c < cards.length; c++){
+    (function(card){
+      card.addEventListener('click', function(e){
+        if(e.target.closest('a')) return;
+        openApp(card.getAttribute('data-app'));
+      });
+      card.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          openApp(card.getAttribute('data-app'));
+        }
+      });
+    })(cards[c]);
+  }
+  document.getElementById('appModalX').addEventListener('click', closeApp);
+  document.getElementById('appModalBack').addEventListener('click', closeApp);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeApp();
+  });
+})();
