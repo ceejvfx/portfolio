@@ -441,23 +441,23 @@
       ]
     },
     ktask: {
-      name: "K-Task ZJ",
+      name: "K-Task by CJVFX",
       ver: "0.7",
       tag: "Put background apps to sleep and keep your phone fast.",
-      ico: "apps/ktaskzj-icon.png",
+      ico: "apps/ktask.png",
       dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/ktaskzj-v0.7/KTaskZJ.apk",
       repo: "https://github.com/ceejvfx/ktaskzj",
       video: "apps/ads/ktask-ad.mp4",
-      shots: ["apps/shots/ktaskzj-1.png", "apps/shots/ktaskzj-2.png", "apps/shots/ktaskzj-3.png"],
-      about: "K-Task ZJ puts the apps you pick to sleep: tap Hibernate, and they stop completely — no background work, no battery drain — until you open them again. Every app carries a plain label — Recommended, No need to hibernate, or Hibernated — so you can see at a glance which apps are worth sleeping. It works three ways: with Root, with Shizuku, or with No root at all, where it taps Force stop on each app's own settings page for you, one app at a time.",
+      shots: ["apps/shots/ktask-1.png", "apps/shots/ktask-2.png", "apps/shots/ktask-3.png"],
+      about: "K-Task by CJVFX puts the apps you pick to sleep: tap Hibernate, and they stop completely — no background work, no battery drain — until you open them again. Every app carries a plain label — Recommended, No need to hibernate, or Hibernated — so you can see at a glance which apps are worth sleeping. It works three ways: with Root, with Shizuku, or with No root at all, where it taps Force stop on each app's own settings page for you, one app at a time.",
       why: [
         "Apps that keep running in the background drain your battery and eat your memory. Sleeping them stops all of that until you open them again.",
-        "No root needed: on a normal phone, K-Task ZJ opens each app's settings page and taps Force stop for you, one app at a time — the way Greenify's non-root mode works. Root and Shizuku work too, and are faster.",
+        "No root needed: on a normal phone, K-Task opens each app's settings page and taps Force stop for you, one app at a time — the way Greenify's non-root mode works. Root and Shizuku work too, and are faster.",
         "Honest labels for every app — Recommended, No need to hibernate, or Hibernated — read from what your phone itself reports, never guessed. With Root or Shizuku it also shows how much memory each running app is using.",
         "A Safe list keeps the apps you choose — your launcher, clock and messaging apps — from ever being put to sleep by accident."
       ],
       how: [
-        "Open K-Task ZJ and pick the way in: Root if your phone is rooted, Shizuku if you use the Shizuku app, or No root. The app guides you through the one you pick.",
+        "Open K-Task and pick the way in: Root if your phone is rooted, Shizuku if you use the Shizuku app, or No root. The app guides you through the one you pick.",
         "Look at the Apps tab. Apps labelled Recommended are the ones worth sleeping; apps labelled Hibernated are already asleep.",
         "Tap the switch on each app you want to sleep — or tap Select all — then tap Hibernate in the bar at the bottom.",
         "In No root mode, your screen flips through the apps' settings pages by itself. Please do not touch the phone until it finishes.",
@@ -513,10 +513,10 @@
     },
     wake: {
       name: "Wake by CJVFX",
-      ver: "0.9",
+      ver: "0.11",
       tag: "Wake up at your stop — sleep on the ride, never past it.",
       ico: "apps/wake.png",
-      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/wake-v0.9/Wake.apk",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/wake-v0.11/Wake.apk",
       repo: "https://github.com/ceejvfx/wake",
       video: "apps/ads/wake-ad.mp4",
       about: "Wake by CJVFX wakes you up at your stop. Save your stop once — from your current GPS location, a pin dropped on the map, or search by name — start a trip, and sleep. The app watches GPS quietly in the background, rarely while you are far and more often as you get close to save battery, and fires a full-screen wake alert over your lock screen inside your wake radius. The trip map shows C2 standing on the road at your stop with a flag, a real road route with turn-by-turn guidance, and offline maps you can download per place. Perfect for jeepney, bus, and train rides.",
