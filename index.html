@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carl Justine Dagohoy | Portfolio</title>
+<meta name="description" content="Portfolio of Carl Justine Dagohoy — Computer Engineering student bridging hardware logic with clean web interfaces.">
+<meta name="google-site-verification" content="gXrqor0u1i-Pkl0roUPofq8mG2Cgh4F91qSQFgmXDsc" />
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Carl Justine Dagohoy | Portfolio">
+<meta property="og:description" content="Computer Engineering student bridging hardware logic with clean web interfaces. IoT, networking, PCB design, and web development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-cjd.netlify.app/">
+<meta property="og:image" content="https://portfolio-cjd.netlify.app/formalphoto/photo1.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Carl Justine Dagohoy",
+  "url": "https://portfolio-cjd.netlify.app/",
+  "image": "https://portfolio-cjd.netlify.app/formalphoto/photo1.png",
+  "jobTitle": "Computer Engineering Student",
+  "email": "mailto:carljustinedagohoy@gmail.com",
+  "telephone": "+63-945-125-1434",
+  "address": { "@type": "PostalAddress", "addressLocality": "Valenzuela City", "addressCountry": "PH" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bestlink College of the Philippines" },
+  "sameAs": [ "https://ph.linkedin.com/in/carl-justine-dagohoy-465127400", "https://www.facebook.com/carl.justine.dagohoy.2025", "https://github.com/ZiiJhay" ]
+}
+</script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="formalphoto/photo1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="mark"><span>C</span><span>J</span><span>D</span><span class="dot">.</span></div>
+  <div class="bar"><i id="loadBar"></i></div>
+  <div class="tag">Portfolio Loading</div>
+  <div id="loadPct">0</div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">CJD<b>.</b></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-red nav-cv" href="resume/carljustinedagohoy_cv.pdf" download>Download CV</a>
+    <button id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+  <a href="resume/carljustinedagohoy_cv.pdf" download>Download CV</a>
+</div>
+
+<main id="top">
+<div class="hero wrap">
+    <div class="cjd-id">
+     <svg class="cjd-lace" id="laceSvg" aria-hidden="true">
+       <path id="lacePathBase" class="lace-base" d="M0,0 L0,10"/>
+       <path id="lacePathCore" class="lace-core" d="M0,0 L0,10"/>
+       <text class="lace-text" id="laceText" lengthAdjust="spacing"><textPath id="laceTP" href="#lacePathCore" startOffset="6" lengthAdjust="spacing">ID CARD ✦ ID CARD ✦ ID CARD ✦ ID CARD ✦</textPath></text>
+     </svg>
+     <div class="cjd-drag" id="idDrag">
+      <div class="cjd-hang">
+       <div class="cjd-swing" id="idSwing">
+        <div class="cjd-clip"></div>
+        <div class="cjd-idcard" id="idCard" role="button" tabindex="0" aria-label="Draggable ID card, click to zoom">
+          <div class="cjd-idface">
+            <img class="base" src="formalphoto/photo1.webp" alt="Carl Justine Dagohoy">
+            <img class="alt" src="formalphoto/photo2.webp" alt="Carl Justine Dagohoy candid photo">
+            <div class="cjd-fade"></div>
+          </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="cjd-swphoto" id="idSwapPhoto" role="button" tabindex="0" aria-label="Photo — click to bring back the ID">
+       <div class="cjd-offset"></div>
+       <div class="cjd-frame">
+         <img class="base" src="formalphoto/photo1.webp" alt="Carl Justine Dagohoy">
+         <img class="alt" src="formalphoto/photo2.webp" alt="Carl Justine Dagohoy candid photo">
+         <div class="cjd-fade"></div>
+       </div>
+     </div>
+    </div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="avail rv"><i></i> Open to OJT &amp; New Opportunities</span>
+      <h1>
+        <span class="line"><span class="rv">Carl Justine</span></span>
+        <span class="line"><span class="rv rv-d1">Dagohoy</span></span>
+      </h1>
+      <div class="role rv rv-d2">Computer Engineering Student · <span class="tw" id="typewriter"></span><span class="cursor"></span></div>
+      <p class="lead rv rv-d3">4th-year Computer Engineering student bridging hardware logic with clean web interfaces — and bringing the same organized, reliable follow-through to remote support and virtual assistance. Comfortable with Google Suite, Slack, Zoom, and AI tools like Claude &amp; ChatGPT.</p>
+      <div class="cta rv rv-d4">
+        <a class="btn btn-red" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="#contact">Get In Touch</a>
+        <a class="btn btn-ghost" href="resume/carljustinedagohoy_cv.pdf" download>Download CV</a>
+      </div>
+      <div class="stats rv rv-d5">
+        <div><div class="num"><span data-count="7">0</span><em>+</em></div><div class="lbl">Projects Built</div></div>
+        <div><div class="num"><span data-count="10">0</span><em>+</em></div><div class="lbl">Technologies</div></div>
+        <div><div class="num"><span data-count="3">0</span><em>+</em></div><div class="lbl">Years Learning</div></div>
+      </div>
+    </div>
+    <div class="cjd-photo rv rv-d2" id="heroPhoto" role="button" tabindex="0" aria-label="Toggle photo">
+      <div class="cjd-offset"></div>
+      <div class="cjd-frame">
+        <img class="base" src="formalphoto/photo1.webp" alt="Carl Justine Dagohoy">
+        <img class="alt" src="formalphoto/photo2.webp" alt="Carl Justine Dagohoy candid photo">
+        <div class="cjd-fade"></div>
+      </div>
+      <div class="chip">Hardware + Software</div>
+    </div>
+  </div>
+  <div class="giant rv">Portfolio</div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marqueeTrack">
+    <span>ESP32 <i>✦</i></span><span>Arduino <i>✦</i></span><span>Raspberry Pi <i>✦</i></span><span>HTML / CSS / JS <i>✦</i></span><span>Web DB <i>✦</i></span><span>Cisco <i>✦</i></span><span>NAT Routing <i>✦</i></span><span>KiCad <i>✦</i></span><span>3D Modeling <i>✦</i></span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">What I Do</div>
+      <h2>Built From <span class="thin">Hardware</span><br>To Web</h2>
+    </div>
+    <div class="grid-cards services">
+      <div class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></div>
+        <h3>Hardware-to-Web Integration</h3>
+        <p>Connecting physical hardware to live web interfaces and databases.</p>
+      </div>
+      <div class="card rv rv-d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.1" fill="#ff2e2e" stroke="none"/></svg></div>
+        <h3>IoT System Prototyping</h3>
+        <p>Working IoT prototypes — sensors, alerts, and real-time monitoring.</p>
+      </div>
+      <div class="card rv rv-d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg></div>
+        <h3>Network Configuration &amp; Security</h3>
+        <p>NAT routing, captive portal authentication, and IP addressing.</p>
+      </div>
+      <div class="card rv rv-d3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.95 4.95 0 1 0-7-7l-7 7v7h7z"/><path d="M18 13l-7-7"/><path d="M5 21l3.6-1.6L7 15.8z"/></svg></div>
+        <h3>PCB Design &amp; Enclosures</h3>
+        <p>KiCad PCB layouts and 3D-modeled prototype enclosures.</p>
+      </div>
+      <div class="card rv rv-d4">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6.5" rx="2"/><rect x="17" y="13" width="4" height="6.5" rx="2"/><path d="M19 19.5A4 4 0 0 1 15 22h-2"/></svg></div>
+        <h3>Remote Support &amp; Virtual Assistance</h3>
+        <p>Organized remote support with Google Suite, Slack, Zoom, and AI tools.</p>
+      </div>
+    </div>
+    <div class="currently rv">
+      <span class="k">Currently</span>
+      <span class="v">4th Year · BS Computer Engineering — Bestlink College of the Philippines</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">About Me</div>
+      <h2>Who Is <span class="thin">Carl?</span></h2>
+    </div>
+    <div class="grid-cards about-grid">
+      <div class="card rv">
+        <h3>Background</h3>
+        <p>Computer Engineering student specializing in bridging physical hardware logic with seamless web interfaces. Thriving at the intersection of embedded systems, networking, and front-end development.</p>
+      </div>
+      <div class="card rv rv-d1">
+        <h3>What Drives Me</h3>
+        <p>Passionate about building automated, income-generating prototypes and IoT solutions that solve real-world problems through efficient network configuration and hardware-to-web integration.</p>
+      </div>
+      <div class="card rv rv-d2">
+        <h3>Focus Areas</h3>
+        <p>From designing PCBs in KiCad to configuring NAT routing and building captive portals — bringing a hardware-to-web perspective to every project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Skills</div>
+      <h2>What I <span class="thin">Work With</span></h2>
+      <p>Skills from my academic, group &amp; personal projects.</p>
+    </div>
+    <div class="filters rv" id="skillFilters">
+      <button class="fpill active" data-filter="all" type="button">All</button>
+      <button class="fpill" data-filter="hardware" type="button">Hardware</button>
+      <button class="fpill" data-filter="web" type="button">Web</button>
+      <button class="fpill" data-filter="networking" type="button">Networking</button>
+      <button class="fpill" data-filter="tools" type="button">Tools</button>
+      <button class="fpill" data-filter="support" type="button">Support</button>
+    </div>
+    <div class="grid-cards skills-grid">
+      <div class="card rv" data-cat="hardware">
+        <h3>Hardware &amp; Microcontrollers</h3>
+        <div class="skill-row"><div class="top"><span>ESP32 / Arduino</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>Raspberry Pi</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>RFID / Sensors</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>PCB (KiCad)</span><b class="lvl">Familiar</b></div></div>
+        <div class="chips"><span>ESP32</span><span>Raspberry Pi</span><span>Arduino</span><span>RFID Modules</span><span>PIC18F4550</span><span>Groove Vision AI</span></div>
+      </div>
+      <div class="card rv rv-d1" data-cat="web">
+        <h3>Web Technologies</h3>
+        <div class="skill-row"><div class="top"><span>HTML5 / CSS3</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>JavaScript</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>Web Databases</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>UI/UX Design</span><b class="lvl">Proficient</b></div></div>
+        <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Web Databases</span><span>UI/UX Implementation</span></div>
+      </div>
+      <div class="card rv rv-d2" data-cat="networking">
+        <h3>Networking</h3>
+        <div class="skill-row"><div class="top"><span>Cisco / NAT Routing</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>Captive Portal Auth</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>IP Addressing</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>Network Security</span><b class="lvl">Familiar</b></div></div>
+        <div class="chips"><span>Cisco Packet Tracer</span><span>NAT Routing</span><span>Captive Portal Auth</span><span>Network Security</span></div>
+      </div>
+      <div class="card rv rv-d3" data-cat="tools">
+        <h3>Engineering Tools</h3>
+        <div class="skill-row"><div class="top"><span>KiCad PCB Design</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>3D Modeling</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>Pinguino IDE</span><b class="lvl">Familiar</b></div></div>
+        <div class="skill-row"><div class="top"><span>Prototype Enclosures</span><b class="lvl">Familiar</b></div></div>
+        <div class="chips"><span>KiCad PCB Design</span><span>Pinguino IDE</span><span>3D Modeling</span><span>Prototype Enclosures</span></div>
+      </div>
+      <div class="card rv rv-d4" data-cat="support">
+        <h3>Collaboration &amp; Virtual Assistance</h3>
+        <div class="skill-row"><div class="top"><span>Google Suite</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>Slack / Zoom</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>AI Tools (Claude/ChatGPT)</span><b class="lvl">Proficient</b></div></div>
+        <div class="skill-row"><div class="top"><span>Photo / Video Editing</span><b class="lvl">Proficient</b></div></div>
+        <div class="chips"><span>Google Suite</span><span>Slack</span><span>Zoom</span><span>Claude</span><span>ChatGPT</span><span>Time Management</span><span>Communication</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Projects</div>
+      <h2>What I&rsquo;ve <span class="thin">Built</span></h2>
+      <p>Academic &amp; group engineering builds — click any project for full details.</p>
+    </div>
+    <div class="proj rv" data-title="Intra-Campus Lost and Found Portal" data-desc="Capstone project for Bestlink College of the Philippines — a full web portal where students report lost and found items, get automatic match suggestions, file claims with QR claim tickets, and complete a verified pickup flow, while OSAS admins manage approvals, listings, and reports. Live and in use." data-tags="PHP|MySQL|JavaScript|QR System" data-link="https://bcp-lostfound.ct.ws/">
+      <div class="no">01</div>
+      <div>
+        <h3>Intra-Campus Lost and Found Portal</h3>
+        <p>Capstone web portal for Bestlink students to report, search, and claim lost items — with match suggestions, QR claim tickets, and OSAS verification. Live now.</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>QR System</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="Tito Jay's Silog POS System" data-desc="Web-based point-of-sale system for a local silog eatery, built as lead programmer — order taking, GCash payment records, inventory management, and daily sales reports. Deployed live for the business." data-tags="PHP|MySQL|Point of Sale|GCash" data-link="https://titojaysilog.ct.ws/">
+      <div class="no">02</div>
+      <div>
+        <h3>Tito Jay's Silog POS System</h3>
+        <p>Web-based POS for a local eatery — orders, GCash payments, inventory, and sales reports. Built as lead programmer and deployed live.</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>Point of Sale</span><span>GCash</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="Golden Orchard — Demo Gift Shop" data-desc="A full-stack demo e-commerce gift shop designed and built from scratch — product catalog with filters and search, cart and checkout, order tracking, customer accounts, wishlist, and product reviews, all database-driven. Live demo." data-tags="PHP|MySQL|JavaScript|E-Commerce" data-link="https://goldenorchard.freedev.app/">
+      <div class="no">03</div>
+      <div>
+        <h3>Golden Orchard — Demo Gift Shop</h3>
+        <p>Full-stack demo e-commerce store — catalog, cart, checkout, order tracking, accounts, and reviews, all database-driven. Live demo.</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>E-Commerce</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="Coin-Operated WiFi Vending System" data-desc="Designed and implemented a WiFi vending system utilizing Captive Portal Authentication via ESP32 NAT Routing to securely manage network traffic and user access." data-tags="ESP32|NAT Routing|Captive Portal">
+      <div class="no">04</div>
+      <div>
+        <h3>Coin-Operated WiFi Vending System</h3>
+        <p>Designed and implemented a WiFi vending system utilizing Captive Portal Authentication via ESP32 NAT Routing to securely manage network traffic and user access.</p>
+        <div class="tags"><span>ESP32</span><span>NAT Routing</span><span>Captive Portal</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="Coin-Operated RFID Card Reloading System" data-desc="Developed an automated physical reloading kiosk that utilizes an ESP32 to transmit physical RFID tap and coin drop data into a live Web Database for real-time account updating." data-tags="ESP32|RFID|Web Database">
+      <div class="no">05</div>
+      <div>
+        <h3>Coin-Operated RFID Card Reloading System</h3>
+        <p>Developed an automated physical reloading kiosk that utilizes an ESP32 to transmit physical RFID tap and coin drop data into a live Web Database for real-time account updating.</p>
+        <div class="tags"><span>ESP32</span><span>RFID</span><span>Web Database</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="SentinelX" data-desc="Prototyped an industrial safety monitoring IoT system designed to detect workplace hazards including flame, smoke, and occupancy anomalies, providing real-time alerts to personnel." data-tags="IoT|Safety Sensors|Real-Time Alerts">
+      <div class="no">06</div>
+      <div>
+        <h3>SentinelX</h3>
+        <p>Prototyped an industrial safety monitoring IoT system designed to detect workplace hazards including flame, smoke, and occupancy anomalies, providing real-time alerts to personnel.</p>
+        <div class="tags"><span>IoT</span><span>Safety Sensors</span><span>Real-Time Alerts</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+    <div class="proj rv" data-title="Smart Building Automated Systems" data-desc="Co-developed complex research prototypes featuring real-time multi-zone occupancy-based load management with solar backup, and an emergency evacuation system with voice guidelines and IoT monitoring." data-tags="Smart Building|Solar Backup|IoT Monitoring">
+      <div class="no">07</div>
+      <div>
+        <h3>Smart Building Automated Systems</h3>
+        <p>Co-developed complex research prototypes featuring real-time multi-zone occupancy-based load management with solar backup, and an emergency evacuation system with voice guidelines and IoT monitoring.</p>
+        <div class="tags"><span>Smart Building</span><span>Solar Backup</span><span>IoT Monitoring</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Experience</div>
+      <h2>Work <span class="thin">Experience</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item rv">
+        <div class="when">Oct 27, 2026 – Dec 1, 2026 · Seasonal</div>
+        <h3>Customer Service Representative</h3>
+        <div class="org">Inspiro — Harry &amp; David (Retail Account)</div>
+        <ul>
+          <li>Provides customer support for Harry &amp; David customers, assisting with orders, delivery tracking, and concerns.</li>
+          <li>Seasonal engagement from October 27 to December 1, 2026.</li>
+        </ul>
+        <div class="tags"><span>Customer Service</span><span>Order Support</span><span>BPO</span></div>
+      </div>
+      <div class="tl-item rv">
+        <div class="when">2025 – 2026</div>
+        <h3>Food Delivery Rider</h3>
+        <div class="org">Foodpanda</div>
+        <ul>
+          <li>Delivered food orders accurately and on time using the foodpanda rider app and GPS navigation.</li>
+          <li>Coordinated with customers, restaurants, and dispatch on order status, delays, and concerns.</li>
+          <li>Checked order completeness before pickup and handled payments, including cash on delivery.</li>
+        </ul>
+        <div class="tags"><span>Delivery Operations</span><span>GPS Navigation</span><span>Customer Coordination</span><span>Cash Handling</span></div>
+      </div>
+      <div class="tl-item rv">
+        <div class="when">2021 – 2022</div>
+        <h3>Work Immersion Student</h3>
+        <div class="org">Karuhatan Elementary School</div>
+        <ul>
+          <li>Assisted teachers and school staff in daily administrative and clerical tasks.</li>
+          <li>Maintained organized records and supported the preparation of instructional materials.</li>
+          <li>Demonstrated punctuality, professionalism, and a strong sense of responsibility throughout the immersion.</li>
+        </ul>
+        <div class="tags"><span>Administrative Support</span><span>Records Management</span><span>Reliability</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Education</div>
+      <h2>Academic <span class="thin">Background</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item rv">
+        <div class="when">2023 – Present · 4th Year</div>
+        <h3>BS in Computer Engineering</h3>
+        <div class="org">Bestlink College of the Philippines</div>
+        <p>Pursuing Computer Engineering with a focus on embedded systems, networking, and web-hardware integration.</p>
+        <div class="tags"><span>Embedded Systems</span><span>Networking</span><span>Web Development</span><span>IoT</span><span>PCB Design</span></div>
+      </div>
+      <div class="tl-item rv">
+        <div class="when">2021 – 2023</div>
+        <h3>Senior High School — ICT (TVL)</h3>
+        <div class="org">Electron College of Technical Education</div>
+        <p>Information and Communications Technology track. Built a foundation in programming logic, object-oriented programming using Java, and web development basics.</p>
+        <div class="tags"><span>Web Development</span><span>Java</span><span>ICT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications <span class="thin">&amp; Affiliations</span></h2>
+    </div>
+    <div class="grid-cards cred-grid">
+      <div class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg></div>
+        <div><h3>Basic Occupational Safety &amp; Health</h3><p>BOSH SO2 — Certification</p></div>
+      </div>
+      <div class="card rv rv-d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.6 3.6 13.4 3.6 9.7A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.4 3.7c0 3.7-3.4 6.9-8.4 10.8z"/></svg></div>
+        <div><h3>National Service Training Program</h3><p>NSTP — Bestlink College · 2023–2024</p></div>
+      </div>
+      <div class="card rv rv-d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.6 20c1-3.6 3.5-5.2 6.4-5.2s5.4 1.6 6.4 5.2"/><path d="M16.2 4.9a3.5 3.5 0 0 1 0 6.4M17.8 15.2c1.9.7 3.2 2.1 3.8 4.8"/></svg></div>
+        <div><h3>ICpEP.se Member</h3><p>Institute of Computer Engineers of the Philippines — Student Edition</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Contact</div>
+      <h2>Let&rsquo;s Work <span class="thin">Together</span></h2>
+      <p>I&rsquo;m open to internships, part-time and full-time roles — whether you need a developer who understands both hardware and software, or a reliable virtual assistant for organized remote support. Let&rsquo;s talk.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="rv">
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+          <div><div class="k">Email</div><div class="v">carljustinedagohoy@gmail.com</div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><div class="k">Phone</div><div class="v"><a href="tel:+639451251434">0945-125-1434</a><br><a href="tel:+639457649667">0945-764-9667</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+          <div><div class="k">WhatsApp</div><div class="v"><a href="https://wa.me/639451251434" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21.5s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><div class="k">Location</div><div class="v">Valenzuela City, PH</div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <div><div class="k">GitHub</div><div class="v"><a href="https://github.com/ZiiJhay" target="_blank" rel="noopener">github.com/ZiiJhay</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.9 4.3-5.4 7.5-5.4s6.1 1.5 7.5 5.4"/></svg></div>
+          <div><div class="k">LinkedIn</div><div class="v"><a href="https://ph.linkedin.com/in/carl-justine-dagohoy-465127400" target="_blank" rel="noopener">Carl Justine Dagohoy</a></div></div>
+        </div>
+      </div>
+      <form class="rv rv-d1" id="msgForm">
+        <div class="fld"><label for="mf-name">Your Name</label><input id="mf-name" type="text" required placeholder="Juan Dela Cruz"></div>
+        <div class="fld"><label for="mf-email">Email Address</label><input id="mf-email" type="email" required placeholder="you@example.com"></div>
+        <div class="fld"><label for="mf-msg">Message</label><textarea id="mf-msg" required placeholder="Hi Carl, let's talk about..."></textarea></div>
+        <button class="btn btn-red" type="submit" style="width:100%;justify-content:center">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mega rv">Let&rsquo;s Work<br><span class="red">Together.</span></div>
+    <div class="cta rv" style="margin-top:34px">
+      <a class="btn btn-red" href="mailto:carljustinedagohoy@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="#projects">See My Work</a>
+    </div>
+    <div class="foot-row">
+      <span>Designed &amp; Built by Carl Justine Dagohoy</span>
+      <span>Computer Engineering Student · Web &amp; IoT Developer · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div id="idZoom" aria-hidden="true">
+  <div class="zback"></div>
+  <div class="zphoto" id="zoomCard">
+    <div class="cjd-offset"></div>
+    <div class="cjd-frame">
+      <img class="base" src="formalphoto/photo1.webp" alt="Carl Justine Dagohoy">
+      <img class="alt" src="formalphoto/photo2.webp" alt="Carl Justine Dagohoy candid photo">
+      <div class="cjd-fade"></div>
+    </div>
+  </div>
+  <button class="zx" id="zoomX" aria-label="Close">✕</button>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="back" id="modalBack"></div>
+  <div class="box">
+    <button class="x" id="modalX" aria-label="Close">✕</button>
+    <div class="no" id="modalNo">01</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="tags" id="modalTags"></div>
+    <a id="modalLink" class="btn btn-red" href="#" target="_blank" rel="noopener" style="display:none">Visit Live Site <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
