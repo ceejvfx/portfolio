@@ -8,7 +8,7 @@ My personal portfolio website: a single-page, dark-themed site presenting who I 
 
 - Hero section with an animated hanging ID badge and photo presentation
 - About, Skills (grouped as Proficient / Familiar), Projects, Experience, and Contact sections
-- Download buttons for my Android apps (CJ Hub, Wake/Dupe/Hatch/Pack by CJVFX, K-Task ZJ, Gx Galaxy), served from my public GitHub releases
+- Download buttons for my Android apps (CJ Hub, Wake/Dupe/Hatch/Pack by CJVFX, K-Task by CJVFX, Gx Galaxy), served from my public GitHub releases
 - CV download (PDF, in the `resume/` folder)
 - SEO basics: meta tags, Open Graph, Person structured data (JSON-LD), `sitemap.xml`, and `robots.txt` — the site is verified in Google Search Console and indexed by Google
 - Fully responsive, phone-first layout
