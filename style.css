@@ -389,3 +389,36 @@ footer .foot-row{flex-direction:column;align-items:center;gap:6px;text-align:cen
 .app-card-title{flex-wrap:wrap}
 .app-card-head.app-head-ico{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#20202a,var(--panel))}
 .app-card-head .app-head-ico-img{width:150px;height:150px;border-radius:34px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+
+/* My Android Apps — Cover Flow 3D (Carl pick, Dec 12) */
+.cf-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.02);isolation:isolate}
+.cf-backdrop{position:absolute;inset:-60px;z-index:0;background-size:cover;background-position:center;filter:blur(42px) saturate(1.35) brightness(.5);transform:scale(1.15);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.cf-backdrop.on{opacity:.85}
+.cf-frost{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,12,.34),rgba(10,10,12,.08) 38%,rgba(10,10,12,.55));backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.apps-grid.cf-on{display:block;position:relative;z-index:2;height:560px;perspective:1500px;perspective-origin:50% 42%;touch-action:pan-y;cursor:grab;outline:none}
+.apps-grid.cf-on.dragging{cursor:grabbing}
+.apps-grid.cf-on .app-card{position:absolute;left:50%;top:22px;width:min(340px,80vw);height:486px;margin-left:calc(min(340px,80vw)/-2);transform-style:preserve-3d;transition:transform .58s cubic-bezier(.22,1,.36,1),filter .58s ease,opacity .58s ease,border-color .3s ease;box-shadow:0 30px 60px rgba(0,0,0,.55);will-change:transform,filter;user-select:none;-webkit-user-select:none}
+.apps-grid.cf-on.dragging .app-card{transition:none}
+.apps-grid.cf-on .app-card:hover{transform:none}
+.apps-grid.cf-on .app-card.cf-active{border-color:rgba(255,255,255,.3)}
+.apps-grid.cf-on .app-card-head{height:196px;flex:none}
+.apps-grid.cf-on .app-card img{-webkit-user-drag:none}
+.cf-arrow{position:absolute;top:50%;transform:translateY(-58%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(16,16,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.cf-arrow:hover{background:rgba(255,46,46,.75);border-color:transparent}
+.cf-arrow:active{transform:translateY(-58%) scale(.93)}
+.cf-prev{left:16px}.cf-next{right:16px}
+.cf-dots{position:absolute;left:0;right:0;bottom:16px;z-index:5;display:flex;justify-content:center;gap:8px}
+.cf-dot{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.32);cursor:pointer;transition:width .35s ease,background .35s ease}
+.cf-dot.on{width:28px;background:var(--red)}
+.cf-name{position:absolute;left:0;right:0;bottom:34px;z-index:4;text-align:center;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);pointer-events:none}
+@media(max-width:760px){
+  .apps-grid.cf-on{height:512px}
+  .apps-grid.cf-on .app-card{top:16px;width:min(302px,79vw);height:442px;margin-left:calc(min(302px,79vw)/-2)}
+  .apps-grid.cf-on .app-card-head{height:158px}
+  .apps-grid.cf-on .app-card-body{padding:18px}
+  .cf-arrow{width:42px;height:42px;font-size:23px}
+  .cf-prev{left:8px}.cf-next{right:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .apps-grid.cf-on .app-card,.cf-backdrop,.cf-dot{transition:none}
+}
