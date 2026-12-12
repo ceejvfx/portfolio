@@ -442,10 +442,10 @@
     },
     ktask: {
       name: "K-Task by CJVFX",
-      ver: "0.10",
+      ver: "0.11",
       tag: "Put background apps to sleep and keep your phone fast.",
       ico: "apps/ktask.png",
-      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/ktask-v0.10/K-Task-by-CJVFX-v0.10.apk",
+      dl: "https://github.com/ceejvfx/ceejvfx-apps/releases/download/ktask-v0.11/K-Task-by-CJVFX-v0.11.apk",
       repo: "https://github.com/ceejvfx/ktask",
       video: "apps/ads/ktask-ad.mp4",
       shots: ["apps/shots/ktask-1.png", "apps/shots/ktask-2.png", "apps/shots/ktask-3.png"],
@@ -459,7 +459,7 @@
       how: [
         "Open K-Task and pick the way in: Root if your phone is rooted, Shizuku if you use the Shizuku app, or No root. The app guides you through the one you pick.",
         "Look at the Apps tab. Apps labelled Recommended are the ones worth sleeping; apps labelled Hibernated are already asleep.",
-        "Tap the switch on each app you want to sleep — or tap Select all — then tap Hibernate in the bar at the bottom.",
+        "Tap the switch on each app you want to sleep — or tap Select all — then tap Hibernate in the bar at the bottom. Watch each row pulse, then grey out with an Asleep check as it really stops.",
         "In No root mode, your screen flips through the apps' settings pages by itself. Please do not touch the phone until it finishes.",
         "To wake an app, just open it like normal. A slept app stays asleep until you do.",
         "Long-press an app to mark it Safe so it is never slept, or to Kill it — Kill also removes it from Recents on Root and Shizuku."
