@@ -106,6 +106,9 @@
       });
       var lk = p.getAttribute('data-link');
       if(lk){ mLink.href = lk; mLink.style.display = ''; } else { mLink.style.display = 'none'; }
+      var mc = document.getElementById('modalCase');
+      var cs = p.getAttribute('data-case');
+      if(mc && cs){ mc.href = cs; mc.style.display = ''; } else if(mc){ mc.style.display = 'none'; }
       modal.classList.add('open');
       doc.classList.add('locked');
     });
@@ -123,11 +126,30 @@
 
   document.getElementById('msgForm').addEventListener('submit', function(e){
     e.preventDefault();
+    var form = e.target;
     var n = document.getElementById('mf-name').value;
     var em = document.getElementById('mf-email').value;
     var msg = document.getElementById('mf-msg').value;
-    var body = encodeURIComponent(msg + '\n\n— ' + n + ' (' + em + ')');
-    window.location.href = 'mailto:carljustinedagohoy@gmail.com?subject=' + encodeURIComponent('Portfolio inquiry from ' + n) + '&body=' + body;
+    var status = document.getElementById('formStatus');
+    var btn = document.getElementById('mfSend');
+    function mailtoFallback(){
+      var body = encodeURIComponent(msg + '\n\n— ' + n + ' (' + em + ')');
+      window.location.href = 'mailto:carljustinedagohoy@gmail.com?subject=' + encodeURIComponent('Portfolio inquiry from ' + n) + '&body=' + body;
+    }
+    if(status){ status.className = 'form-status'; status.textContent = 'Sending…'; }
+    if(btn){ btn.disabled = true; }
+    var data = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:data})
+      .then(function(r){
+        if(!r.ok) throw new Error('send failed');
+        if(status){ status.className = 'form-status ok'; status.textContent = 'Message sent — thank you! I will reply to your email.'; }
+        form.reset();
+      })
+      .catch(function(){
+        if(status){ status.className = 'form-status err'; status.textContent = 'Direct sending is unavailable here — opening your email app instead.'; }
+        setTimeout(mailtoFallback, 700);
+      })
+      .finally(function(){ if(btn){ btn.disabled = false; } });
   });
 })();
 
@@ -858,4 +880,140 @@
   window.addEventListener('resize',function(){ render(active); });
   render(active);
   syncMeta();
+})();
+
+/* Improvements wave: theme, project filter, download counter, loader mascot expressions */
+(function(){
+  var doc = document.documentElement;
+  function applyTheme(t){
+    doc.setAttribute('data-theme', t);
+    try{ localStorage.setItem('cjd-theme', t); }catch(e){}
+    var btn = document.getElementById('themeToggle');
+    if(btn) btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', t === 'light' ? '#f6f5f1' : '#0a0a0c');
+  }
+  if(!doc.getAttribute('data-theme')) applyTheme('dark');
+  function toggleTheme(){ applyTheme(doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }
+  var tb = document.getElementById('themeToggle');
+  if(tb) tb.addEventListener('click', toggleTheme);
+  var tm = document.getElementById('themeToggleMobile');
+  if(tm) tm.addEventListener('click', function(){ toggleTheme(); var m=document.getElementById('mobileMenu'); if(m) m.classList.remove('open'); });
+
+  var mascot = document.getElementById('loaderMascot');
+  if(mascot){
+    var faces = ['apps/mascot.webp','apps/mascot-happy.webp','apps/mascot-proud.webp','apps/mascot-happy.webp'];
+    faces.forEach(function(f){ var i = new Image(); i.src = f; });
+    var fi = 0;
+    var iv = setInterval(function(){
+      var loader = document.getElementById('loader');
+      if(!loader || loader.style.display === 'none'){ clearInterval(iv); return; }
+      fi = (fi + 1) % faces.length;
+      mascot.src = faces[fi];
+    }, 450);
+  }
+
+  var pills = document.querySelectorAll('#projFilters .fpill');
+  var projs = document.querySelectorAll('.proj');
+  var empty = document.getElementById('projEmpty');
+  var appsBlock = document.querySelector('.apps-block');
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      pills.forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      var f = pill.getAttribute('data-filter');
+      var shown = 0;
+      projs.forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var match = (f === 'all' || cats.indexOf(f) !== -1);
+        card.classList.toggle('hide', !match);
+        card.classList.remove('show');
+        if(match){ shown++; void card.offsetWidth; card.classList.add('show'); }
+      });
+      if(empty) empty.hidden = shown !== 0;
+      if(appsBlock){
+        if(f === 'android'){
+          appsBlock.classList.add('filter-focus');
+          appsBlock.scrollIntoView({behavior:'smooth', block:'start'});
+          setTimeout(function(){ appsBlock.classList.remove('filter-focus'); }, 2200);
+        } else {
+          appsBlock.classList.remove('filter-focus');
+        }
+      }
+    });
+  });
+
+  var APPS = [
+    {key:'hub', name:'CJ Hub', icon:'apps/cjhub.png', fallback:74},
+    {key:'wake', name:'Wake', icon:'apps/wake.png', fallback:57},
+    {key:'hatch', name:'Hatch', icon:'apps/hatch.png', fallback:36},
+    {key:'pack', name:'Pack', icon:'apps/pack.png', fallback:36},
+    {key:'ktask', name:'K-Task', icon:'apps/ktask.png', fallback:32},
+    {key:'dupe', name:'Dupe', icon:'apps/dupe.png', fallback:24},
+    {key:'gx', name:'Gx Galaxy', icon:'apps/gxgalaxy.png', fallback:22}
+  ];
+  function renderCounts(counts, live){
+    var totalEl = document.getElementById('dlTotal');
+    var wrap = document.getElementById('dlApps');
+    var note = document.getElementById('dlNote');
+    if(!totalEl || !wrap) return;
+    var total = 0;
+    wrap.innerHTML = '';
+    APPS.forEach(function(app){
+      var n = counts[app.key] || 0;
+      total += n;
+      var chip = document.createElement('span');
+      chip.className = 'dl-app';
+      var img = document.createElement('img');
+      img.src = app.icon; img.alt = ''; img.width = 26; img.height = 26; img.loading = 'lazy';
+      chip.appendChild(img);
+      chip.appendChild(document.createTextNode(app.name + ' '));
+      var b = document.createElement('b');
+      b.textContent = n.toLocaleString();
+      chip.appendChild(b);
+      wrap.appendChild(chip);
+    });
+    totalEl.textContent = total.toLocaleString();
+    if(note) note.textContent = live
+      ? 'Live count from GitHub release downloads (all versions, APK files only).'
+      : 'Count from GitHub release downloads (all versions, APK files only).';
+  }
+  var fallback = {};
+  APPS.forEach(function(a){ fallback[a.key] = a.fallback; });
+  renderCounts(fallback, false);
+  function appKey(tag){
+    tag = (tag || '').toLowerCase();
+    if(tag.indexOf('hub') === 0) return 'hub';
+    if(tag.indexOf('hatch') === 0) return 'hatch';
+    if(tag.indexOf('pack') === 0) return 'pack';
+    if(tag.indexOf('ktask') === 0) return 'ktask';
+    if(tag.indexOf('gx') === 0) return 'gx';
+    if(tag.indexOf('dupe') === 0) return 'dupe';
+    if(tag.indexOf('wake') === 0) return 'wake';
+    return null;
+  }
+  try{
+    var cached = JSON.parse(localStorage.getItem('cjd-dl-counts') || 'null');
+    if(cached && cached.at && (Date.now() - cached.at) < 3600000 && cached.counts){
+      renderCounts(cached.counts, true);
+    } else {
+      fetch('https://api.github.com/repos/ceejvfx/ceejvfx-apps/releases?per_page=100')
+        .then(function(r){ if(!r.ok) throw new Error('github'); return r.json(); })
+        .then(function(releases){
+          var counts = {};
+          releases.forEach(function(rel){
+            var k = appKey(rel.tag_name);
+            if(!k) return;
+            (rel.assets || []).forEach(function(asset){
+              if(/\.apk$/i.test(asset.name)) counts[k] = (counts[k] || 0) + (asset.download_count || 0);
+            });
+          });
+          if(Object.keys(counts).length){
+            renderCounts(counts, true);
+            try{ localStorage.setItem('cjd-dl-counts', JSON.stringify({at:Date.now(), counts:counts})); }catch(e){}
+          }
+        })
+        .catch(function(){ /* keep fallback snapshot */ });
+    }
+  }catch(e){}
 })();
