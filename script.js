@@ -731,7 +731,8 @@
   });
   wrap.appendChild(dots);
 
-  var active = n - 1; /* Wake, the newest, front and center */
+  var active = 0; /* CJ Hub front and center by default */
+  cards.forEach(function(card,i){ if(card.getAttribute('data-app') === 'hub') active = i; });
   var pos = active;
   var bdFront = bdA, bdBack = bdB, bdSrc = '';
   function bannerOf(card){
