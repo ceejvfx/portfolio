@@ -897,8 +897,6 @@
   function toggleTheme(){ applyTheme(doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }
   var tb = document.getElementById('themeToggle');
   if(tb) tb.addEventListener('click', toggleTheme);
-  var tm = document.getElementById('themeToggleMobile');
-  if(tm) tm.addEventListener('click', function(){ toggleTheme(); var m=document.getElementById('mobileMenu'); if(m) m.classList.remove('open'); });
 
   var mascot = document.getElementById('loaderMascot');
   if(mascot){
