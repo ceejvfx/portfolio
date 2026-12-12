@@ -692,3 +692,169 @@
     if(e.key === 'Escape' && modal.classList.contains('open')) closeApp();
   });
 })();
+
+/* My Android Apps — Cover Flow 3D */
+(function(){
+  var grid = document.querySelector('.apps-grid');
+  if(!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.app-card[data-app]'));
+  if(cards.length < 2) return;
+  var n = cards.length;
+  var wrap = document.createElement('div');
+  wrap.className = 'cf-wrap';
+  grid.parentNode.insertBefore(wrap, grid);
+  var bdA = document.createElement('div'); bdA.className = 'cf-backdrop';
+  var bdB = document.createElement('div'); bdB.className = 'cf-backdrop';
+  var frost = document.createElement('div'); frost.className = 'cf-frost';
+  wrap.appendChild(bdA); wrap.appendChild(bdB); wrap.appendChild(frost);
+  wrap.appendChild(grid);
+  grid.classList.add('cf-on');
+  grid.setAttribute('tabindex','0');
+  grid.setAttribute('role','region');
+  grid.setAttribute('aria-roledescription','carousel');
+  grid.setAttribute('aria-label','My Android Apps cover flow. Use left and right arrow keys, swipe, or drag.');
+  function mkArrow(cls,label,glyph){
+    var b=document.createElement('button'); b.type='button'; b.className='cf-arrow '+cls;
+    b.setAttribute('aria-label',label); b.textContent=glyph; wrap.appendChild(b); return b;
+  }
+  var prevBtn = mkArrow('cf-prev','Previous app','‹');
+  var nextBtn = mkArrow('cf-next','Next app','›');
+  var nameEl = document.createElement('div'); nameEl.className='cf-name'; nameEl.setAttribute('aria-hidden','true');
+  wrap.appendChild(nameEl);
+  var dots = document.createElement('div'); dots.className='cf-dots';
+  var dotBtns = cards.map(function(card,i){
+    var title = card.querySelector('h4');
+    var b=document.createElement('button'); b.type='button'; b.className='cf-dot';
+    b.setAttribute('aria-label','Show '+(title?title.textContent:'app '+(i+1)));
+    b.addEventListener('click',function(){ go(i); });
+    dots.appendChild(b); return b;
+  });
+  wrap.appendChild(dots);
+
+  var active = n - 1; /* Wake, the newest, front and center */
+  var pos = active;
+  var bdFront = bdA, bdBack = bdB, bdSrc = '';
+  function bannerOf(card){
+    var img = card.querySelector('.app-banner') || card.querySelector('.app-card-head img');
+    return img ? img.getAttribute('src') : '';
+  }
+  function setBackdrop(src){
+    if(!src || src === bdSrc) return;
+    bdSrc = src;
+    bdBack.style.backgroundImage = 'url("' + src + '")';
+    bdBack.classList.add('on');
+    bdFront.classList.remove('on');
+    var t = bdFront; bdFront = bdBack; bdBack = t;
+  }
+  function spacing(){
+    var w = cards[0].offsetWidth || 320;
+    var ww = wrap.clientWidth || w;
+    return Math.max(110, Math.min(w * 0.64, ww * (ww < 640 ? 0.40 : 0.30)));
+  }
+  function render(p){
+    var sp = spacing();
+    cards.forEach(function(card,i){
+      var off = i - p;
+      off = ((off % n) + n) % n;
+      if(off > n/2) off -= n;
+      var a = Math.abs(off);
+      var x = off * sp;
+      var rot = Math.max(-46, Math.min(46, -off * 40));
+      var scale = 1 - Math.min(a,3) * 0.11;
+      var blur = Math.min(a * 1.7, 4.5);
+      var bright = 1 - Math.min(a,3) * 0.16;
+      card.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + (-a*90).toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+      card.style.filter = a < 0.02 ? 'none' : 'blur(' + blur.toFixed(2) + 'px) brightness(' + bright.toFixed(2) + ')';
+      card.style.opacity = a > 3.4 ? '0' : String(1 - Math.max(0,a-2.4)*0.55);
+      card.style.zIndex = String(30 - Math.round(a*4));
+      card.style.pointerEvents = a > 3.4 ? 'none' : 'auto';
+    });
+  }
+  function syncMeta(){
+    cards.forEach(function(card,i){
+      var on = i === active;
+      card.classList.toggle('cf-active', on);
+      card.setAttribute('aria-hidden', on ? 'false' : 'true');
+      card.tabIndex = on ? 0 : -1;
+      var dl = card.querySelector('.dl-btn');
+      if(dl) dl.tabIndex = on ? 0 : -1;
+      dotBtns[i].classList.toggle('on', on);
+      dotBtns[i].setAttribute('aria-current', on ? 'true' : 'false');
+    });
+    var title = cards[active].querySelector('h4');
+    nameEl.textContent = title ? title.textContent : '';
+    setBackdrop(bannerOf(cards[active]));
+  }
+  function go(i){
+    active = ((i % n) + n) % n;
+    /* shortest circular path from current pos to target */
+    var target = active;
+    while(target - pos > n/2) target -= n;
+    while(pos - target > n/2) target += n;
+    pos = target;
+    render(pos);
+    syncMeta();
+    /* normalize pos for future drags */
+    pos = active;
+  }
+  prevBtn.addEventListener('click',function(){ go(active-1); });
+  nextBtn.addEventListener('click',function(){ go(active+1); });
+  grid.addEventListener('keydown',function(e){
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); go(active-1); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); go(active+1); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(n-1); }
+  });
+  /* Side card tap centers it instead of opening the popup */
+  var suppressClick = false;
+  wrap.addEventListener('click',function(e){
+    if(suppressClick){ e.preventDefault(); e.stopPropagation(); suppressClick=false; return; }
+    var card = e.target.closest ? e.target.closest('.app-card') : null;
+    if(!card) return;
+    var i = cards.indexOf(card);
+    if(i !== -1 && i !== active){ e.preventDefault(); e.stopPropagation(); go(i); }
+  }, true);
+  /* Drag / swipe */
+  var dragging=false, startX=0, startPos=0, moved=0, pid=null;
+  grid.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    dragging=true; moved=0; startX=e.clientX; startPos=active; pid=e.pointerId;
+    grid.classList.add('dragging');
+  });
+  grid.addEventListener('pointermove',function(e){
+    if(!dragging || e.pointerId!==pid) return;
+    var dx=e.clientX-startX; moved=dx;
+    if(Math.abs(dx)>4){
+      render(startPos - dx/spacing());
+    }
+  });
+  function endDrag(e){
+    if(!dragging || (e && e.pointerId!==pid)) return;
+    dragging=false; grid.classList.remove('dragging');
+    if(Math.abs(moved)>8){
+      suppressClick=true;
+      setTimeout(function(){ suppressClick=false; },350);
+      var step = Math.round(-moved/spacing());
+      if(step===0) step = moved<0 ? 1 : -1;
+      go(active+step);
+    } else {
+      render(active);
+    }
+    moved=0; pid=null;
+  }
+  grid.addEventListener('pointerup',endDrag);
+  grid.addEventListener('pointercancel',endDrag);
+  /* Horizontal wheel / trackpad */
+  var wheelLock=false;
+  wrap.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if(wheelLock) return;
+    wheelLock=true;
+    go(active + (e.deltaX>0?1:-1));
+    setTimeout(function(){ wheelLock=false; },420);
+  },{passive:false});
+  window.addEventListener('resize',function(){ render(active); });
+  render(active);
+  syncMeta();
+})();
